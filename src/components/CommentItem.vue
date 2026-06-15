@@ -54,17 +54,16 @@ function handleDelete() {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--border-light);
+  padding: 18px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease;
 }
 
-.comment-item:first-child {
-  padding-top: 0;
-}
-
-.comment-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+.comment-item:hover {
+  border-color: var(--border-color);
 }
 
 .comment-avatar {

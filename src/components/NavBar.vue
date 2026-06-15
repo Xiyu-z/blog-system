@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '../store/user'
 import { useArticleStore } from '../store/article'
+import AppIcon from './AppIcon.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -80,7 +81,7 @@ watch(() => route.path, () => {
           @clear="articleStore.setSearchKeyword('')"
         >
           <template #prefix>
-            <span style="font-size:14px">🔍</span>
+            <AppIcon name="search" :size="14" style="color: var(--text-muted)" />
           </template>
         </el-input>
       </div>
@@ -134,7 +135,9 @@ watch(() => route.path, () => {
   position: sticky;
   top: 2.5px;
   z-index: 100;
-  background: var(--nav-bg);
+  background: rgba(254, 250, 246, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-color);
   transition: background 0.4s ease, border-color 0.4s ease;
 }
@@ -181,6 +184,7 @@ watch(() => route.path, () => {
 }
 
 .navbar-link {
+  position: relative;
   color: var(--text-secondary);
   text-decoration: none;
   padding: 5px 14px;
@@ -188,6 +192,24 @@ watch(() => route.path, () => {
   font-size: 14px;
   font-weight: 450;
   transition: all 0.2s ease;
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+  transform: scaleX(1);
 }
 
 .navbar-link:hover {
@@ -225,6 +247,11 @@ watch(() => route.path, () => {
 
 .navbar-user:hover {
   box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+/* 暗黑模式毛玻璃 */
+[data-theme='dark'] .navbar {
+  background: rgba(26, 26, 34, 0.75);
 }
 
 /* 响应式 */

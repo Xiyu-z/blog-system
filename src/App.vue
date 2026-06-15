@@ -1,6 +1,8 @@
 <script setup>
 import NavBar from './components/NavBar.vue'
 import Footer from './components/Footer.vue'
+import BackToTop from './components/BackToTop.vue'
+import AppIcon from './components/AppIcon.vue'
 import { isDark, toggleTheme } from './utils/theme'
 import { useUserStore } from './store/user'
 import { onMounted } from 'vue'
@@ -20,9 +22,14 @@ onMounted(() => {
     <NavBar />
 
     <main class="app-main">
-      <router-view />
+      <router-view v-slot="{ Component }">
+        <transition name="page-fade" mode="out-in">
+          <component :is="Component" />
+        </transition>
+      </router-view>
     </main>
 
+    <BackToTop />
     <Footer />
 
     <!-- 主题切换 -->
@@ -33,7 +40,9 @@ onMounted(() => {
         :show-after="500"
       >
         <button class="theme-btn" @click="toggleTheme" :aria-label="isDark ? '切换到浅色模式' : '切换到暗黑模式'">
-          <span class="theme-icon">{{ isDark ? '☀️' : '🌙' }}</span>
+          <span class="theme-icon">
+              <AppIcon :name="isDark ? 'sun' : 'moon'" :size="18" />
+            </span>
         </button>
       </el-tooltip>
     </div>
@@ -106,5 +115,16 @@ onMounted(() => {
 /* 暗黑模式微调 */
 [data-theme='dark'] .theme-btn {
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 页面过渡 */
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.page-fade-enter-from,
+.page-fade-leave-to {
+  opacity: 0;
 }
 </style>

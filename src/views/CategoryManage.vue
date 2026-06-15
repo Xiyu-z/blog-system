@@ -139,16 +139,17 @@ async function handleDelete(cat) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border-light);
+  padding: 20px 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cat-row:first-child {
-  padding-top: 0;
-}
-
-.cat-row:last-child {
-  border-bottom: none;
+.cat-row:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-xs);
 }
 
 .cat-info {

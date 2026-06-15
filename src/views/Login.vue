@@ -105,6 +105,8 @@ async function handleLogin() {
 
 <style scoped>
 .login-page {
+  position: relative;
+  overflow: hidden;
   min-height: calc(100vh - 60px - 80px);
   display: flex;
   align-items: center;
@@ -112,14 +114,49 @@ async function handleLogin() {
   padding: 40px 20px;
 }
 
+.login-page::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.login-page::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 .login-card {
   width: 100%;
-  max-width: 400px;
-  background: var(--card-bg);
-  border-radius: 16px;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
   padding: 48px 40px;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 1px 4px var(--shadow-color);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme='dark'] .login-card {
+  background: rgba(34, 34, 44, 0.8);
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .login-header {

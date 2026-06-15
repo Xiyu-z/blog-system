@@ -71,6 +71,22 @@ function goArticle(id) {
 <template>
   <div class="user-page">
     <div class="user-container">
+      <!-- 统计数据 -->
+      <div class="user-stats">
+        <div class="stat-item">
+          <span class="stat-num">{{ myArticles.length }}</span>
+          <span class="stat-label">文章</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">{{ myArticles.reduce((sum, a) => sum + (a.viewCount || 0), 0) }}</span>
+          <span class="stat-label">总阅读</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">{{ myArticles.filter(a => a.isPinned).length }}</span>
+          <span class="stat-label">置顶</span>
+        </div>
+      </div>
+
       <!-- 个人信息 -->
       <section class="profile-card">
         <div class="profile-main">
@@ -157,6 +173,39 @@ function goArticle(id) {
   max-width: 760px;
   margin: 0 auto;
   padding: 40px 28px;
+}
+
+/* 统计卡片 */
+.user-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
 }
 
 /* 个人信息卡片 */

@@ -38,9 +38,12 @@ function goHome() {
   font-family: var(--font-display);
   font-size: 8rem;
   font-weight: 700;
-  color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   line-height: 1;
-  opacity: 0.25;
+  opacity: 0.3;
   margin-bottom: 8px;
   letter-spacing: -0.04em;
 }

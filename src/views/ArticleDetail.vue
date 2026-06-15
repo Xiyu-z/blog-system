@@ -164,6 +164,22 @@ async function handleDeleteArticle() {
           />
         </article>
 
+        <!-- 文章底部作者卡片 -->
+        <div class="article-footer-card">
+          <div class="footer-card-author">
+            <el-avatar :size="44">
+              {{ articleStore.currentArticle?.authorName?.charAt(0) || 'A' }}
+            </el-avatar>
+            <div class="footer-author-info">
+              <span class="footer-author-name">{{ articleStore.currentArticle?.authorName }}</span>
+              <span class="footer-author-desc">发布于 {{ formatDate(articleStore.currentArticle?.createdAt) }}</span>
+            </div>
+          </div>
+          <div v-if="articleStore.currentArticle?.tags?.length" class="footer-card-tags">
+            <span v-for="tag in articleStore.currentArticle.tags" :key="tag" class="footer-tag">#{{ tag }}</span>
+          </div>
+        </div>
+
         <!-- 分隔 -->
         <hr class="section-divider" />
 
@@ -226,11 +242,12 @@ async function handleDeleteArticle() {
   position: fixed;
   top: 2.5px;
   left: 0;
-  height: 2.5px;
-  background: var(--color-primary);
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
   z-index: 999;
   transition: width 0.15s linear;
-  border-radius: 0 1px 1px 0;
+  border-radius: 0 1.5px 1.5px 0;
+  box-shadow: 0 0 6px rgba(217, 68, 58, 0.3);
 }
 
 .detail-container {
@@ -392,6 +409,47 @@ async function handleDeleteArticle() {
   max-width: 100%;
   border-radius: 6px;
   margin: 1.5em 0;
+}
+
+/* ==================== 文章底部作者卡片 ==================== */
+.article-footer-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 40px 0;
+}
+
+.footer-card-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.footer-author-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.footer-author-desc {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.footer-card-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-tag {
+  font-size: 0.82rem;
+  color: var(--color-accent);
+  font-weight: 500;
 }
 
 /* ==================== 分隔 ==================== */

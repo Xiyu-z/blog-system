@@ -5,17 +5,27 @@ const currentYear = new Date().getFullYear()
 <template>
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-line" />
-      <p class="footer-brand">朱墨笔记</p>
-      <p class="footer-sub">用文字记录思考 · {{ currentYear }}</p>
+      <div class="footer-top">
+        <div class="footer-brand-section">
+          <span class="footer-logo">朱</span>
+          <span class="footer-name">墨笔记</span>
+        </div>
+        <p class="footer-tagline">用文字记录思考</p>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; {{ currentYear }} 朱墨笔记</span>
+        <span class="footer-dot">·</span>
+        <span class="footer-icp">个人博客</span>
+      </div>
     </div>
   </footer>
 </template>
 
 <style scoped>
 .footer {
-  padding: 20px 0 36px;
+  padding: 40px 0 28px;
   margin-top: auto;
+  border-top: 1px solid var(--border-light);
 }
 
 .footer-inner {
@@ -25,25 +35,48 @@ const currentYear = new Date().getFullYear()
   text-align: center;
 }
 
-.footer-line {
-  width: 32px;
-  height: 2px;
-  background: var(--color-primary);
-  margin: 0 auto 20px;
-  opacity: 0.5;
-  border-radius: 1px;
+.footer-top {
+  margin-bottom: 20px;
 }
 
-.footer-brand {
+.footer-brand-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.footer-logo {
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
 }
 
-.footer-sub {
-  font-size: 0.75rem;
+.footer-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
   color: var(--text-muted);
   margin: 0;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.footer-dot {
+  color: var(--border-color);
 }
 </style>

@@ -2,6 +2,9 @@
 import { ref, computed, onMounted, watch } from 'vue'
 import { useArticleStore } from '../store/article'
 import ArticleCard from '../components/ArticleCard.vue'
+import HeroSection from '../components/HeroSection.vue'
+import BackToTop from '../components/BackToTop.vue'
+import SkeletonCard from '../components/SkeletonCard.vue'
 
 const articleStore = useArticleStore()
 
@@ -65,6 +68,9 @@ watch(() => articleStore.searchKeyword, () => {
 
 <template>
   <div class="home-page">
+    <!-- Hero 欢迎区域 -->
+    <HeroSection v-if="!articleStore.searchKeyword && !articleStore.filterCategory && !articleStore.filterTag" />
+
     <!-- 搜索提示 -->
     <div v-if="articleStore.searchKeyword" class="search-notice">
       搜索 "<em>{{ articleStore.searchKeyword }}</em>"，找到 {{ total }} 篇文章
@@ -119,8 +125,13 @@ watch(() => articleStore.searchKeyword, () => {
     </div>
 
     <!-- 文章列表 -->
-    <div v-loading="loading" class="article-list">
-      <template v-if="pagedArticles.length > 0">
+    <div class="article-list">
+      <!-- 骨架屏 -->
+      <template v-if="loading">
+        <SkeletonCard v-for="n in 3" :key="n" />
+      </template>
+
+      <template v-else-if="pagedArticles.length > 0">
         <ArticleCard
           v-for="article in pagedArticles"
           :key="article.id"
@@ -144,6 +155,8 @@ watch(() => articleStore.searchKeyword, () => {
         @size-change="handleSizeChange"
       />
     </div>
+
+    <BackToTop />
   </div>
 </template>
 
@@ -220,6 +233,7 @@ watch(() => articleStore.searchKeyword, () => {
   background: var(--color-primary);
   color: #fff;
   border-color: var(--color-primary);
+  box-shadow: 0 2px 8px rgba(217, 68, 58, 0.3);
 }
 
 .chip-count {
@@ -270,6 +284,8 @@ watch(() => articleStore.searchKeyword, () => {
 /* 分页 */
 .pagination-wrap {
   margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
   display: flex;
   justify-content: center;
 }
